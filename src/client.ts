@@ -10,7 +10,7 @@ import { CeyPayClientConfig, RateLimitInfo, Env } from './types';
  */
 const ENVIRONMENT_URLS: Record<Env, string> = {
   [Env.LIVE]: 'https://api.ceypay.io',
-  [Env.SANDBOX]: 'https://api-sandbox.ceypay.io',
+  [Env.SANDBOX]: 'https://api.ceypay.io',
 };
 
 /**

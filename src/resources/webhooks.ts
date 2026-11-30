@@ -34,7 +34,7 @@ export class Webhooks {
    * ```
    */
   async getConfig(): Promise<WebhookConfig> {
-    return this.httpClient.request<WebhookConfig>('GET', '/api/v1/webhooks/config');
+    return this.httpClient.request<WebhookConfig>('GET', '/v1/webhook/config');
   }
 
   /**
@@ -64,6 +64,6 @@ export class Webhooks {
    */
   async test(webhookUrl: string): Promise<WebhookTestResponse> {
     const request: WebhookTestRequest = { webhookUrl };
-    return this.httpClient.request<WebhookTestResponse>('POST', '/api/v1/webhooks/test', request);
+    return this.httpClient.request<WebhookTestResponse>('POST', '/v1/webhook/test', request);
   }
 }
