@@ -51,7 +51,7 @@ export class PaymentLinks {
    * ```
    */
   async create(data: CreatePaymentLinkRequest): Promise<PaymentLinkResponse> {
-    return this.httpClient.request<PaymentLinkResponse>('POST', '/api/v1/payment-links', data);
+    return this.httpClient.request<PaymentLinkResponse>('POST', '/v1/payment-link', data);
   }
 
   /**
@@ -69,7 +69,7 @@ export class PaymentLinks {
    * ```
    */
   async get(id: string): Promise<PaymentLinkResponse> {
-    return this.httpClient.request<PaymentLinkResponse>('GET', `/api/v1/payment-links/${id}`);
+    return this.httpClient.request<PaymentLinkResponse>('GET', `/v1/payment-link/${id}`);
   }
 
   /**
@@ -96,7 +96,7 @@ export class PaymentLinks {
   async list(params?: ListPaymentLinksRequest): Promise<ListPaymentLinksResponse> {
     return this.httpClient.request<ListPaymentLinksResponse>(
       'GET',
-      '/api/v1/payment-links',
+      '/v1/payment-link/list',
       undefined,
       params
     );
@@ -129,7 +129,7 @@ export class PaymentLinks {
   async update(id: string, data: UpdatePaymentLinkRequest): Promise<PaymentLinkResponse> {
     return this.httpClient.request<PaymentLinkResponse>(
       'PATCH',
-      `/api/v1/payment-links/${id}`,
+      `/v1/payment-link/${id}`,
       data
     );
   }
@@ -148,6 +148,6 @@ export class PaymentLinks {
    * ```
    */
   async delete(id: string): Promise<void> {
-    await this.httpClient.request<void>('DELETE', `/api/v1/payment-links/${id}`);
+    await this.httpClient.request<void>('DELETE', `/v1/payment-link/${id}`);
   }
 }
