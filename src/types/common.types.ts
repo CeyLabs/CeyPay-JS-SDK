@@ -8,7 +8,7 @@
 export enum Env {
   /** Production environment */
   LIVE = 'LIVE',
-  /** Sandbox environment for testing */
+  /** Not available yet: CeyPay has no public sandbox, and the client throws if you pick it */
   SANDBOX = 'SANDBOX',
 }
 

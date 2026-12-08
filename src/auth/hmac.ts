@@ -8,7 +8,8 @@ import * as crypto from 'crypto';
  * Generate HMAC-SHA256 signature for API request
  *
  * Message format: timestamp + method + path + body
- * Signature: HMAC-SHA256(message, secretKey)
+ * Signature: HMAC-SHA256(message, hex(SHA256(secretKey))), matching what CeyPay
+ * stores and verifies against for every API key.
  *
  * @param timestamp - Unix timestamp in milliseconds (as string)
  * @param method - HTTP method in UPPERCASE (GET, POST, PATCH, DELETE)
@@ -21,7 +22,7 @@ import * as crypto from 'crypto';
  * ```typescript
  * const timestamp = Date.now().toString();
  * const method = 'POST';
- * const path = '/api/v1/payments';
+ * const path = '/v1/payment';
  * const body = JSON.stringify({ amount: 100, currency: 'USDT', ... });
  * const secretKey = 'sk_live_xyz789...';
  *
@@ -38,8 +39,8 @@ export function generateSignature(
   // Concatenate message components (no separators)
   const message = timestamp + method + path + body;
 
-  // Generate HMAC-SHA256 signature
-  const signature = crypto.createHmac('sha256', secretKey).update(message).digest('hex');
+  const signingKey = crypto.createHash('sha256').update(secretKey).digest('hex');
+  const signature = crypto.createHmac('sha256', signingKey).update(message).digest('hex');
 
   return signature;
 }

@@ -1,7 +1,8 @@
 /**
- * Example: Update and delete payment links
+ * Example: Fetch and deactivate a payment link
  *
- * This example shows how to update payment link settings and deactivate them.
+ * The CeyPay API can't update payment links yet (`paymentLinks.update` throws
+ * UnsupportedOperationError), so to change one, deactivate it and create a new one.
  * Run with: npx ts-node examples/update-payment-link.ts
  */
 
@@ -17,7 +18,7 @@ async function main() {
     console.log('Creating payment link...\n');
     const link = await client.paymentLinks.create({
       name: 'Test Product',
-      description: 'Original description',
+      description: 'Test product link',
       amount: 29.99,
       currency: Currency.USDT,
       allowCustomAmount: false,
@@ -26,35 +27,10 @@ async function main() {
 
     console.log('✅ Payment link created!');
     console.log('Link ID:', link.id);
-    console.log('Original amount:', link.amount, link.currency);
-    console.log('Original description:', link.description);
+    console.log('Amount:', link.amount, link.currency);
 
-    // Update the payment link
-    console.log('\n\nUpdating payment link...\n');
-    const updated = await client.paymentLinks.update(link.id, {
-      amount: 39.99, // New price
-      description: 'Updated description with new pricing',
-    });
-
-    console.log('✅ Payment link updated!');
-    console.log('New amount:', updated.amount, updated.currency);
-    console.log('New description:', updated.description);
-    console.log('Updated at:', updated.updatedAt);
-
-    // Example: Extend expiration date
-    const futureDate = new Date();
-    futureDate.setMonth(futureDate.getMonth() + 3); // 3 months from now
-
-    console.log('\n\nExtending expiration date...\n');
-    const extended = await client.paymentLinks.update(link.id, {
-      expirationDate: futureDate.toISOString(),
-    });
-
-    console.log('✅ Expiration date extended!');
-    console.log('New expiration:', extended.expirationDate);
-
-    // Get the updated link
-    console.log('\n\nFetching updated link...\n');
+    // Fetch the link
+    console.log('\n\nFetching link...\n');
     const fetched = await client.paymentLinks.get(link.id);
 
     console.log('Link details:');

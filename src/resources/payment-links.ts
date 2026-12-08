@@ -1,4 +1,5 @@
 import { HttpClient } from '../utils/http-client';
+import { UnsupportedOperationError } from '../utils/errors';
 import {
   CreatePaymentLinkRequest,
   UpdatePaymentLinkRequest,
@@ -51,7 +52,7 @@ export class PaymentLinks {
    * ```
    */
   async create(data: CreatePaymentLinkRequest): Promise<PaymentLinkResponse> {
-    return this.httpClient.request<PaymentLinkResponse>('POST', '/api/v1/payment-links', data);
+    return this.httpClient.request<PaymentLinkResponse>('POST', '/v1/payment-link', data);
   }
 
   /**
@@ -69,7 +70,7 @@ export class PaymentLinks {
    * ```
    */
   async get(id: string): Promise<PaymentLinkResponse> {
-    return this.httpClient.request<PaymentLinkResponse>('GET', `/api/v1/payment-links/${id}`);
+    return this.httpClient.request<PaymentLinkResponse>('GET', `/v1/payment-link/${id}`);
   }
 
   /**
@@ -96,42 +97,21 @@ export class PaymentLinks {
   async list(params?: ListPaymentLinksRequest): Promise<ListPaymentLinksResponse> {
     return this.httpClient.request<ListPaymentLinksResponse>(
       'GET',
-      '/api/v1/payment-links',
+      '/v1/payment-link/list',
       undefined,
       params
     );
   }
 
   /**
-   * Update an existing payment link
+   * Update an existing payment link.
    *
-   * @param id - Payment link ID (UUID)
-   * @param data - Update request data
-   * @returns Updated payment link details
-   *
-   * @example
-   * ```typescript
-   * // Update link amount
-   * const updated = await client.paymentLinks.update(
-   *   '550e8400-e29b-41d4-a716-446655440000',
-   *   {
-   *     amount: 59.99,
-   *     description: 'Updated pricing for premium plan'
-   *   }
-   * );
-   *
-   * // Extend expiration date
-   * const extended = await client.paymentLinks.update(linkId, {
-   *   expirationDate: '2025-12-31T23:59:59Z'
-   * });
-   * ```
+   * @deprecated The CeyPay API has no update route for payment links yet. This
+   * throws `UnsupportedOperationError` without sending a request. Delete the link
+   * and create a new one instead.
    */
-  async update(id: string, data: UpdatePaymentLinkRequest): Promise<PaymentLinkResponse> {
-    return this.httpClient.request<PaymentLinkResponse>(
-      'PATCH',
-      `/api/v1/payment-links/${id}`,
-      data
-    );
+  async update(_id: string, _data: UpdatePaymentLinkRequest): Promise<PaymentLinkResponse> {
+    throw new UnsupportedOperationError('paymentLinks.update');
   }
 
   /**
@@ -148,6 +128,6 @@ export class PaymentLinks {
    * ```
    */
   async delete(id: string): Promise<void> {
-    await this.httpClient.request<void>('DELETE', `/api/v1/payment-links/${id}`);
+    await this.httpClient.request<void>('DELETE', `/v1/payment-link/${id}`);
   }
 }

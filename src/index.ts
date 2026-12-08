@@ -26,6 +26,7 @@ export {
   BadGatewayError,
   ApiError,
   NetworkError,
+  UnsupportedOperationError,
 } from './utils/errors';
 
 // All types

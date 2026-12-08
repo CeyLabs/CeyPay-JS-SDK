@@ -45,7 +45,7 @@ export class Payments {
    * ```
    */
   async create(data: CreatePaymentRequest): Promise<PaymentResponse> {
-    return this.httpClient.request<PaymentResponse>('POST', '/api/v1/payments', data);
+    return this.httpClient.request<PaymentResponse>('POST', '/v1/payment', data);
   }
 
   /**
@@ -62,7 +62,7 @@ export class Payments {
    * ```
    */
   async get(id: string): Promise<PaymentResponse> {
-    return this.httpClient.request<PaymentResponse>('GET', `/api/v1/payments/${id}`);
+    return this.httpClient.request<PaymentResponse>('GET', `/v1/payment/${id}`);
   }
 
   /**
@@ -97,6 +97,6 @@ export class Payments {
    * ```
    */
   async list(params?: ListPaymentsRequest): Promise<ListPaymentsResponse> {
-    return this.httpClient.request<ListPaymentsResponse>('GET', '/api/v1/payments', undefined, params);
+    return this.httpClient.request<ListPaymentsResponse>('GET', '/v1/payment/list', undefined, params);
   }
 }

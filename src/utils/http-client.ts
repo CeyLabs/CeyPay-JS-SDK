@@ -22,7 +22,8 @@ import {
  */
 export interface HttpClientConfig {
   baseUrl: string;
-  apiKey: string;
+  /** Public key ID (ak_live_...), the only part sent with requests */
+  keyId: string;
   secretKey: string;
   timeout: number;
   debug: boolean;
@@ -93,7 +94,7 @@ export class HttpClient {
         method: method.toLowerCase(),
         url: fullPath,
         headers: {
-          'x-api-key': this.config.apiKey,
+          'x-api-key': this.config.keyId,
           'x-timestamp': timestamp,
           'x-signature': signature,
         },
