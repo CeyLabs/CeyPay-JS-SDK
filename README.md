@@ -222,12 +222,6 @@ const invoiceLink = await client.paymentLinks.create({
   expirationDate: '2025-12-31T23:59:59Z',
 });
 
-// Update payment link
-const updated = await client.paymentLinks.update(link.id, {
-  amount: 59.99,
-  description: 'Updated pricing',
-});
-
 // Deactivate payment link
 await client.paymentLinks.delete(link.id);
 
@@ -285,23 +279,7 @@ app.post('/webhooks/ceypay', (req, res) => {
 app.listen(3000);
 ```
 
-#### Get Webhook Secret
-
-```typescript
-const config = await client.webhooks.getConfig();
-console.log('Webhook secret:', config.webhookSecret);
-```
-
-#### Test Webhook Delivery
-
-```typescript
-const result = await client.webhooks.test('https://your-app.com/webhooks/ceypay');
-
-if (result.success) {
-  console.log('Webhook test successful!');
-  console.log('Delivery time:', result.deliveryTime, 'ms');
-}
-```
+`client.webhooks.getConfig()` and `client.webhooks.test()` are not supported by the CeyPay API yet and throw `UnsupportedOperationError`.
 
 ## Configuration
 
@@ -394,17 +372,14 @@ if (rateLimit) {
 
 ### Rate Limits by Endpoint
 
-| Endpoint                         | Limit          |
-| -------------------------------- | -------------- |
-| `POST /api/v1/payments`          | 100 req/min    |
-| `GET /api/v1/payments/:id`       | 300 req/min    |
-| `GET /api/v1/payments`           | 200 req/min    |
-| `POST /api/v1/payment-links`     | 50 req/min     |
-| `GET /api/v1/payment-links`      | 100 req/min    |
-| `PATCH /api/v1/payment-links/:id`| 50 req/min     |
-| `DELETE /api/v1/payment-links/:id`| 50 req/min    |
-| `GET /api/v1/webhooks/config`    | 20 req/min     |
-| `POST /api/v1/webhooks/test`     | 5 req/min      |
+| Endpoint                      | Limit       |
+| ----------------------------- | ----------- |
+| `POST /v1/payment`            | 100 req/min |
+| `GET /v1/payment/:id`         | 300 req/min |
+| `GET /v1/payment/list`        | 200 req/min |
+| `POST /v1/payment-link`       | 50 req/min  |
+| `GET /v1/payment-link/list`   | 100 req/min |
+| `DELETE /v1/payment-link/:id` | 50 req/min  |
 
 ## TypeScript Support
 
@@ -506,9 +481,7 @@ List payment links with optional filtering.
 
 #### `client.paymentLinks.update(id, data)`
 
-Update a payment link.
-
-**Returns:** `Promise<PaymentLinkResponse>`
+Not supported by the CeyPay API yet: throws `UnsupportedOperationError` without sending a request. Delete the link and create a new one instead.
 
 #### `client.paymentLinks.delete(id)`
 
@@ -518,17 +491,9 @@ Deactivate a payment link.
 
 ### Webhooks
 
-#### `client.webhooks.getConfig()`
+#### `client.webhooks.getConfig()` / `client.webhooks.test(webhookUrl)`
 
-Get webhook configuration including secret.
-
-**Returns:** `Promise<WebhookConfig>`
-
-#### `client.webhooks.test(webhookUrl)`
-
-Test webhook delivery to your endpoint.
-
-**Returns:** `Promise<WebhookTestResponse>`
+Not supported by the CeyPay API yet: both throw `UnsupportedOperationError` without sending a request.
 
 ### Webhook Utilities
 

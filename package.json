@@ -18,6 +18,7 @@
   "scripts": {
     "build": "tsc",
     "build:cjs": "tsc",
+    "test": "npm run build && node --test \"test/**/*.test.js\"",
     "clean": "rm -rf dist",
     "format": "prettier --write \"src/**/*.ts\"",
     "format:check": "prettier --check \"src/**/*.ts\"",

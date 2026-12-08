@@ -170,3 +170,14 @@ export class NetworkError extends CeyPayError {
     this.name = 'NetworkError';
   }
 }
+
+/**
+ * The SDK method has no matching route on the CeyPay API yet. Thrown before any
+ * request is sent.
+ */
+export class UnsupportedOperationError extends CeyPayError {
+  constructor(operation: string) {
+    super(`${operation} is not supported by the CeyPay API yet`);
+    this.name = 'UnsupportedOperationError';
+  }
+}

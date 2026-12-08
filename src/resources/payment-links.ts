@@ -1,4 +1,5 @@
 import { HttpClient } from '../utils/http-client';
+import { UnsupportedOperationError } from '../utils/errors';
 import {
   CreatePaymentLinkRequest,
   UpdatePaymentLinkRequest,
@@ -103,35 +104,14 @@ export class PaymentLinks {
   }
 
   /**
-   * Update an existing payment link
+   * Update an existing payment link.
    *
-   * @param id - Payment link ID (UUID)
-   * @param data - Update request data
-   * @returns Updated payment link details
-   *
-   * @example
-   * ```typescript
-   * // Update link amount
-   * const updated = await client.paymentLinks.update(
-   *   '550e8400-e29b-41d4-a716-446655440000',
-   *   {
-   *     amount: 59.99,
-   *     description: 'Updated pricing for premium plan'
-   *   }
-   * );
-   *
-   * // Extend expiration date
-   * const extended = await client.paymentLinks.update(linkId, {
-   *   expirationDate: '2025-12-31T23:59:59Z'
-   * });
-   * ```
+   * @deprecated The CeyPay API has no update route for payment links yet. This
+   * throws `UnsupportedOperationError` without sending a request. Delete the link
+   * and create a new one instead.
    */
-  async update(id: string, data: UpdatePaymentLinkRequest): Promise<PaymentLinkResponse> {
-    return this.httpClient.request<PaymentLinkResponse>(
-      'PATCH',
-      `/v1/payment-link/${id}`,
-      data
-    );
+  async update(_id: string, _data: UpdatePaymentLinkRequest): Promise<PaymentLinkResponse> {
+    throw new UnsupportedOperationError('paymentLinks.update');
   }
 
   /**

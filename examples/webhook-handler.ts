@@ -6,12 +6,12 @@
  */
 
 import express from 'express';
-import { CeyPayClient, verifyWebhookExpress, PaymentStatus, WebhookPayload } from '../src';
+import { verifyWebhookExpress, PaymentStatus, WebhookPayload } from '../src';
 
 const app = express();
 const PORT = 3000;
 
-// Your webhook secret (get from: client.webhooks.getConfig())
+// Your webhook secret
 const WEBHOOK_SECRET = process.env.CEYPAY_WEBHOOK_SECRET || 'whsec_xxx';
 
 // IMPORTANT: Use raw body parser for webhook endpoint
@@ -146,42 +146,6 @@ function handlePaymentFailed(payload: WebhookPayload) {
 }
 
 /**
- * Test endpoint to verify webhook configuration
- */
-app.get('/test-webhook', async (req, res) => {
-  try {
-    const client = new CeyPayClient({
-      apiKey: process.env.CEYPAY_API_KEY || 'ak_live_xxx.sk_live_xxx',
-    });
-
-    // Get webhook configuration
-    const config = await client.webhooks.getConfig();
-    console.log('\nWebhook configuration:');
-    console.log('Secret:', config.webhookSecret.substring(0, 20) + '...');
-    console.log('Signature header:', config.signatureHeader);
-    console.log('Timestamp header:', config.timestampHeader);
-
-    // Test webhook delivery
-    const webhookUrl = `http://localhost:${PORT}/webhooks/ceypay`;
-    console.log('\nTesting webhook delivery to:', webhookUrl);
-
-    const result = await client.webhooks.test(webhookUrl);
-
-    if (result.success) {
-      console.log('✅ Webhook test successful!');
-      console.log('Delivery time:', result.deliveryTime, 'ms');
-      res.json({ success: true, result });
-    } else {
-      console.log('❌ Webhook test failed:', result.message);
-      res.json({ success: false, result });
-    }
-  } catch (error: any) {
-    console.error('Error testing webhook:', error.message);
-    res.status(500).json({ error: error.message });
-  }
-});
-
-/**
  * Health check endpoint
  */
 app.get('/health', (req, res) => {
@@ -192,7 +156,6 @@ app.get('/health', (req, res) => {
 app.listen(PORT, () => {
   console.log(`\n🚀 Webhook server running on http://localhost:${PORT}`);
   console.log(`\nWebhook endpoint: http://localhost:${PORT}/webhooks/ceypay`);
-  console.log(`Test endpoint: http://localhost:${PORT}/test-webhook`);
   console.log('\nTo expose locally for testing, use ngrok:');
   console.log(`  ngrok http ${PORT}`);
   console.log('\nWaiting for webhooks...\n');

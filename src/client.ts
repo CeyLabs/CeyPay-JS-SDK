@@ -5,13 +5,7 @@ import { PaymentLinks } from './resources/payment-links';
 import { Webhooks } from './resources/webhooks';
 import { CeyPayClientConfig, RateLimitInfo, Env } from './types';
 
-/**
- * Environment base URLs
- */
-const ENVIRONMENT_URLS: Record<Env, string> = {
-  [Env.LIVE]: 'https://api.ceypay.io',
-  [Env.SANDBOX]: 'https://api.ceypay.io',
-};
+const LIVE_URL = 'https://api.ceypay.io';
 
 /**
  * Default configuration values
@@ -48,9 +42,6 @@ const DEFAULT_CONFIG = {
  *   allowCustomAmount: false,
  *   reusable: true
  * });
- *
- * // Get webhook config
- * const webhookConfig = await client.webhooks.getConfig();
  * ```
  */
 export class CeyPayClient {
@@ -81,7 +72,6 @@ export class CeyPayClient {
    * // With custom configuration
    * const client = new CeyPayClient({
    *   apiKey: process.env.CEYPAY_API_KEY,
-   *   env: Env.SANDBOX, // Use sandbox environment for testing
    *   timeout: 60000, // 60 second timeout
    *   debug: true // Enable debug logging
    * });
@@ -96,9 +86,14 @@ export class CeyPayClient {
     // Parse and validate API key format
     const { secretKey } = parseApiKey(config.apiKey);
 
-    // Determine environment and base URL
+    // There is no public sandbox yet; refuse rather than silently using live.
     const env = config.env || DEFAULT_CONFIG.env;
-    const baseUrl = ENVIRONMENT_URLS[env];
+    if (env === Env.SANDBOX) {
+      throw new Error(
+        'CeyPay has no public sandbox yet, so Env.SANDBOX is not available. Use Env.LIVE.'
+      );
+    }
+    const baseUrl = LIVE_URL;
 
     // Merge with defaults
     const fullConfig = {
