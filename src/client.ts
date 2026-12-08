@@ -84,7 +84,7 @@ export class CeyPayClient {
     }
 
     // Parse and validate API key format
-    const { secretKey } = parseApiKey(config.apiKey);
+    const { publicKey, secretKey } = parseApiKey(config.apiKey);
 
     // There is no public sandbox yet; refuse rather than silently using live.
     const env = config.env || DEFAULT_CONFIG.env;
@@ -100,7 +100,7 @@ export class CeyPayClient {
       baseUrl,
       timeout: config.timeout || DEFAULT_CONFIG.timeout,
       debug: config.debug || DEFAULT_CONFIG.debug,
-      apiKey: config.apiKey,
+      keyId: publicKey,
       secretKey,
     };
 

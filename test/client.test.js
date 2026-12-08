@@ -55,3 +55,24 @@ test('methods without an API route throw before sending anything', async () => {
   await assert.rejects(client.webhooks.test('https://example.com/hook'), /not supported/);
   assert.equal(calls.length, 0);
 });
+
+test('signs requests the way CeyPay-BE verifies them, sending only the key ID', async () => {
+  const crypto = require('node:crypto');
+  const client = new CeyPayClient({ apiKey: API_KEY });
+  let sent;
+  client.httpClient.axios.defaults.adapter = async (config) => {
+    sent = config;
+    return { data: {}, status: 200, statusText: 'OK', headers: {}, config };
+  };
+  await client.payments.create({ amount: 100 });
+
+  const headers = sent.headers;
+  assert.equal(headers['x-api-key'], 'ak_live_test');
+  assert.ok(!JSON.stringify(headers).includes('sk_live_test'), 'secret must never be sent');
+
+  // HmacAuthGuard: HMAC-SHA256(timestamp + method + originalUrl + body, secret_hash)
+  const secretHash = crypto.createHash('sha256').update('sk_live_test').digest('hex');
+  const message = `${headers['x-timestamp']}POST/v1/payment${JSON.stringify({ amount: 100 })}`;
+  const expected = crypto.createHmac('sha256', secretHash).update(message).digest('hex');
+  assert.equal(headers['x-signature'], expected);
+});
